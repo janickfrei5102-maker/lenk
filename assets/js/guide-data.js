@@ -46,7 +46,7 @@ window.GUIDE = [
   <p>Das Haus ist bei jedem Wetter mit Auto und ÖV gut erreichbar. Die Talstation der Metschbahn ist in 2 Minuten erreicht, der Betelberg in weniger als 10 Minuten.</p>
   <h3>Simmental Card</h3>
   <p>Jeder Gast bekommt die Simmental Card. Damit fahrt ihr gratis mit dem Ortsbus und bekommt Vergünstigungen, zum Beispiel für Hallenbad, Boulderhalle, Langlaufpass und Stockhornbahn.</p>
-  <p><a class="btn btn-soft btn-sm" href="https://www.google.com/maps/search/?api=1&query=Oberriedstrasse+43%2C+3775+Lenk" target="_blank" rel="noopener">In Google Maps öffnen ↗</a></p>`,
+  <div class="navbox"><a class="btn btn-primary" data-nav href="https://www.google.com/maps/dir/?api=1&destination=Oberriedstrasse+43%2C+3775+Lenk">🧭 Navigation starten</a><span data-nav-alt></span></div>`,
   related:['parkieren','ankunft'] },
 
 { id:'hausregeln', title:'Hausregeln', cat:'vorbereitung', icon:'📜',

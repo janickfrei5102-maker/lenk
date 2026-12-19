@@ -29,6 +29,7 @@
       <div><b>E-Mail</b><a href="mailto:buchsandreas@bluewin.ch">buchsandreas@bluewin.ch</a></div>
       <div><b>Post</b>Andreas Buchs<br>Alte Landstrasse 15<br>8114 Dänikon</div>
     </div>
+    <div class="foot-nav"><a class="btn btn-primary" data-nav href="#">🧭 Navigation zum Haus starten</a><span data-nav-alt></span></div>
     <div class="foot-bottom">
       <span>Ferienwohnung Oberried · Oberriedstrasse 43 · 3775 Lenk i. S.</span>
       <nav>${links.map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}</nav>
@@ -43,6 +44,27 @@
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
   const ul = nav.querySelector('ul'), btn = nav.querySelector('.menu-btn');
   btn.onclick = () => { const o = ul.classList.toggle('open'); btn.setAttribute('aria-expanded', o); nav.classList.add('solid'); };
+
+  // Navigation zum Haus: wählt je nach Gerät Apple Maps oder Google Maps
+  const DEST = 'Oberriedstrasse 43, 3775 Lenk im Simmental, Schweiz', q = encodeURIComponent(DEST);
+  const NAV = {
+    apple: `https://maps.apple.com/?daddr=${q}&dirflg=d`,
+    google: `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving`,
+    waze: `https://waze.com/ul?q=${q}&navigate=yes`
+  };
+  const ua = navigator.userAgent;
+  const isApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  window.wireNav = (root = document) => {
+  root.querySelectorAll('a[data-nav]').forEach(a => {
+    a.href = isApple ? NAV.apple : NAV.google;
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  root.querySelectorAll('[data-nav-alt]').forEach(el => {
+    el.className = 'nav-alt';
+    el.innerHTML = `Oder direkt in: <a href="${NAV.apple}" target="_blank" rel="noopener">Apple Karten</a> · <a href="${NAV.google}" target="_blank" rel="noopener">Google Maps</a> · <a href="${NAV.waze}" target="_blank" rel="noopener">Waze</a>`;
+  });
+  };
+  wireNav();
 
   // Reveal
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});

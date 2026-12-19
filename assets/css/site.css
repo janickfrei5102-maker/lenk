@@ -207,3 +207,12 @@ a.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:va
 .il .wave:nth-child(2){animation-delay:.8s}.il .wave:nth-child(3){animation-delay:1.6s}
 .il .puff{transform-box:fill-box;transform-origin:center;animation:smoke 3s ease-out infinite}
 .il .puff:nth-child(2){animation-delay:1s}.il .puff:nth-child(3){animation-delay:2s}
+
+/* Navigation zum Haus */
+.foot-nav{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+.nav-alt{font-size:.85rem;opacity:.85}
+.nav-alt a{color:inherit}
+.navbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:22px;box-shadow:var(--shadow)}
+.navbox .btn{width:100%;justify-content:center;font-size:1.05rem}
+.navbox .nav-alt{display:block;margin-top:10px;text-align:center;color:var(--muted)}
+.navbox .nav-alt a{color:var(--green)}

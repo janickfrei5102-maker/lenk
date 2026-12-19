@@ -122,6 +122,7 @@ function renderArticle(a){
   </article>`;
   if (il && il.init) il.init.call(il, main.querySelector('.illu-box'));
   wireChecklists(main);
+  if (window.wireNav) wireNav(main);
   main.querySelector('.crumb [data-cat]').onclick = e => { state.cat = e.currentTarget.dataset.cat; state.tags.clear(); toList(); };
   main.querySelectorAll('.art-tags [data-tag]').forEach(b => b.onclick = () => { state.tags = new Set([b.dataset.tag]); state.cat = null; toList(); });
   const sh = main.querySelector('#share');
